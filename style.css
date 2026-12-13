@@ -1,0 +1,428 @@
+/* WEDORA - gaya visual diselaraskan dengan mockup dokumen halaman 9-15 */
+:root{
+ --rose:#b64b6c;--rose-dark:#963b58;--rose-light:#f4dce3;--rose-pale:#fff7f6;
+ --ink:#38272d;--muted:#927f85;--line:#ead9dd;--gold:#c49a4b;
+ --green:#2f9465;--yellow:#e6b84d;--red:#c94d4d;--white:#fff;
+ --v-sidebar:#432534;--v-sidebar-ink:#f6eff2;--v-sidebar-muted:#c8b5be;
+ --v-sidebar-hover:rgba(255,255,255,.08);--v-accent:#b84a62;--v-accent-hover:#9f3950;
+ --v-bg:#f3f1f2;--v-surface:#ffffff;--v-border:#e5dfe2;--v-text:#2b2328;
+ --v-muted:#766b71;--v-avatar:#d9822b;--v-success-bg:#e6f4ea;--v-success-ink:#1e7e46;
+ --v-neutral-bg:#f1eff0;--v-neutral-ink:#6e656a;--v-danger:#c84b5a;--v-danger-hover:#ad3948;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--rose-pale);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:26px;line-height:1.25;margin-bottom:8px}
+h2{font-size:20px;margin-bottom:12px}
+h3{font-size:15px;margin-bottom:7px}
+.muted,.sub,.search-hint{color:var(--muted)}
+.eyebrow{color:var(--rose);font-size:10px;font-weight:700;letter-spacing:.12em;margin-bottom:7px}
+.small{font-size:12px}
+button{cursor:pointer}
+input,select,textarea{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #e7b8c7;border-color:var(--rose)}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
+.btn,.outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;padding:10px 17px;font-weight:700;text-align:center;transition:.18s}
+.btn{background:var(--rose);color:#fff;border:1px solid var(--rose)}
+.btn:hover{background:var(--rose-dark)}
+.btn:disabled{background:#cdbcc1;border-color:#cdbcc1;cursor:not-allowed}
+.btn.wide{width:100%}
+.outline-btn{background:#fff;border:1px solid var(--rose);color:var(--rose)}
+.outline-btn:hover{background:var(--rose-light)}
+.outline-btn.small{padding:5px 11px;font-size:12px}
+.notice{max-width:1180px;margin:12px auto;padding:10px 14px;border:1px solid #e7b8c7;border-radius:7px;background:#fff0f3;color:var(--rose-dark)}
+
+/* ===== Navigasi pelanggan ===== */
+.navbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(calc((100% - 1180px)/2),28px);position:sticky;top:0;z-index:20}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.5px;color:var(--rose)}
+.logo span{color:var(--gold)}
+.navbar nav{height:100%;display:flex;align-items:center;gap:30px}
+.navbar nav a{height:100%;display:flex;align-items:center;position:relative;color:#5d5054;font-size:12px}
+.navbar nav a:hover,.navbar nav a.active{color:var(--rose)}
+.navbar nav a.active:after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:var(--rose);border-radius:4px 4px 0 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d64c69;margin-left:5px}
+.user-area{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
+.account-trigger{display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;padding:0;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.user-avatar{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--v-avatar);color:#fff;font-weight:700;font-size:14px;flex-shrink:0}
+.login-link{color:var(--rose);font-weight:700;font-size:14px}
+
+/* ===== Katalog: susunan mengikuti mockup 2.3 ===== */
+.catalog{max-width:1180px;margin:0 auto;padding:30px 28px 55px}
+.catalog-heading{margin-bottom:20px}
+.catalog-heading h1{font-size:23px}
+.catalog-heading .sub{font-size:12px;margin-bottom:0}
+.search-panel{display:grid;grid-template-columns:minmax(220px,1fr) 190px 160px 110px;gap:10px;margin-bottom:15px}
+.search-field input{width:100%;height:41px}
+.search-panel select,.search-panel input[type=date]{height:41px;width:100%;padding:8px 10px}
+.search-panel .btn{height:41px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.chip{padding:6px 17px;border:1px solid var(--line);border-radius:30px;background:#fff;color:#67565c;font-size:11px}
+.chip.selected,.chip:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.catalog-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.catalog-meta h2{font-size:16px;margin:0}
+.catalog-meta span{font-size:11px;color:var(--muted)}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service-card{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 2px 7px rgba(74,35,48,.035)}
+.service-image{display:block;margin:7px 7px 0;height:145px;background:var(--rose-light);border-radius:6px;overflow:hidden}
+.service-image img{width:100%;height:100%;object-fit:cover}
+.service-info{padding:11px 13px 14px}
+.service-info h3{font-size:13px;margin:0 0 3px}
+.vendor-name{font-size:10px;color:var(--muted);margin:0 0 5px}
+.starting{font-size:11px;color:var(--muted);margin:0 0 10px}
+.starting strong{color:var(--rose);font-size:12px}
+.service-info .outline-btn{width:100%;padding:7px;font-size:11px}
+.empty-state{grid-column:1/-1;text-align:center;padding:35px 15px;background:#fff;border:1px dashed var(--line);border-radius:9px;color:var(--muted)}
+.search-hint{font-size:10px;margin-top:18px}
+
+/* ===== Beranda sesuai mockup 2.3 ===== */
+main.catalog-page{background:#fff8f6;min-height:60vh}
+main.catalog-page .catalog-hero{background:#f7ede8;border-top:1px solid #ead9dd;border-bottom:1px solid #ead9dd;width:100%}
+main.catalog-page .catalog-hero-inner{max-width:1180px;margin:0 auto;padding:22px 28px 20px}
+main.catalog-page .catalog-hero h1{font-size:19px;margin:0 0 12px;color:var(--ink)}
+main.catalog-page .catalog-hero .search-panel{margin:0}
+main.catalog-page .catalog-hero input,main.catalog-page .catalog-hero select{background:#fff;border-color:#e6cdd1}
+main.catalog-page .catalog{padding-top:22px}
+main.catalog-page .chips{margin:0 0 22px}
+
+/* ===== Login / registrasi ===== */
+.auth-page{min-height:100vh;display:grid;grid-template-columns:36% 64%;background:#fff}
+.auth-brand{background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 25px}
+.brand-content{max-width:320px}
+.brand-logo{display:block;font-size:40px;font-weight:700;letter-spacing:-1px;color:#fff;margin-bottom:5px}
+.brand-content p{font-size:14px;margin:0 0 7px}
+.brand-content span{font-size:11px;color:#f8dfe7}
+.brand-content i{display:block;width:45px;height:3px;background:var(--gold);margin:18px auto 0;border-radius:5px}
+.auth-content{display:flex;align-items:flex-start;justify-content:center;padding:11vh 35px 45px;background:var(--rose-pale)}
+.auth-form{width:100%;max-width:440px}
+.auth-form h1{font-size:27px;margin-bottom:2px}
+.auth-subtitle{font-size:12px;color:var(--muted);margin-bottom:22px}
+.auth-form input{width:100%;height:40px}
+.auth-form .btn{margin-top:19px;height:42px}
+.auth-switch{text-align:center;font-size:11px;color:var(--muted);margin:13px 0 28px}
+.auth-switch a{color:var(--rose);font-weight:700}
+.auth-note{display:block;text-align:center;color:#a99a9e;font-size:10px}
+.form-alert{padding:9px 12px;border:1px solid #e9b8c4;background:#fff0f3;color:var(--rose-dark);border-radius:6px;font-size:12px;margin:12px 0}
+
+/* ===== Detail layanan & booking ===== */
+.detail-wrap{max-width:1180px;margin:0 auto;padding:24px 28px 55px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px;align-items:start}
+.breadcrumb{font-size:11px;color:var(--muted);margin:0 0 12px}
+.breadcrumb a{color:var(--rose)}
+.detail-cover{height:245px;border-radius:8px;overflow:hidden;background:var(--rose-light);margin-bottom:13px}
+.detail-cover img{width:100%;height:100%;object-fit:cover}
+.detail-main>h1{font-size:21px;margin-bottom:5px}
+.tags{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:11px}
+.tag{background:var(--rose-light);color:var(--rose-dark);padding:4px 10px;border-radius:30px;font-size:10px;font-weight:700}
+.detail-main>p:not(.breadcrumb):not(.tags){font-size:12px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+.gallery img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:6px;background:var(--rose-light)}
+.booking-panel{position:sticky;top:82px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px}
+.booking-panel h2{font-size:16px;margin-bottom:12px}
+.package-list{display:grid;gap:7px}
+.package{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:6px;padding:9px}
+.package.selected{border-color:var(--rose);background:#fff5f7}
+.package .radio{width:14px;height:14px;border:1.5px solid var(--rose);border-radius:50%;flex:none}
+.package.selected .radio{background:radial-gradient(var(--rose) 45%,transparent 50%)}
+.package-body{display:grid;flex:1;min-width:0}
+.package-body strong{font-size:11px}
+.package-body small{font-size:9px;color:var(--muted)}
+.package-price{font-size:10px;font-weight:700;white-space:nowrap}
+.date-form{margin-top:12px}
+.date-form label,.booking-form label{font-size:10px;margin:9px 0 4px}
+.inline{display:grid;grid-template-columns:1fr 58px;gap:7px}
+.inline input{height:35px;font-size:10px;padding:7px}
+.inline .outline-btn{padding:6px;font-size:10px}
+.note{font-size:10px;padding:7px 9px;background:#fff1f4;border-radius:6px;margin:8px 0;color:var(--rose-dark)}
+.note-ok{background:#e8f6ee;color:var(--green)}
+.note-warn{background:#fff4dc;color:#8a6414}
+.slot-list{display:flex;flex-wrap:wrap;gap:6px}
+.slot{margin:0;cursor:pointer}
+.slot input{position:absolute;opacity:0}
+.slot span{display:inline-block;padding:6px 9px;border:1px solid var(--line);border-radius:5px;font-size:10px;font-weight:400}
+.slot input:checked+span{background:var(--rose);border-color:var(--rose);color:#fff}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two-col input{width:100%;padding:8px;font-size:10px}
+.summary{border-top:1px solid var(--line);padding-top:8px;margin:12px 0}
+.summary div{display:flex;justify-content:space-between;font-size:11px;margin:4px 0}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:700}
+.summary .total{font-size:14px}
+.booking-form .btn{margin-top:5px}
+
+/* ===== Riwayat, detail pesanan, notifikasi ===== */
+.page{max-width:1180px;margin:0 auto;padding:30px 28px 55px}
+.page>h1{font-size:22px;margin-bottom:20px}
+.filter-row{display:flex;gap:9px;margin:15px 0}
+.filter-row select{width:190px}.filter-row input{width:260px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;font-size:11px}
+.table th{background:#f6e9ec;font-size:10px}
+.empty-cell{text-align:center!important;color:var(--muted);padding:25px!important}
+.badge{display:inline-block;padding:4px 10px;border-radius:30px;font-size:10px;font-weight:700;background:#eee}
+.badge-pending{background:#fff0c9;color:#91680d}
+.badge-dikonfirmasi,.badge-berhasil{background:#dff3e7;color:#277b51}
+.badge-dibatalkan,.badge-gagal{background:#f9dfdf;color:#ae3c3c}
+.badge-selesai{background:#e1ebfa;color:#426b9f}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px;font-size:12px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.pay-list{list-style:none;padding:0;margin:0}
+.pay-list li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}
+.notif-section{margin-top:28px}
+.section-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-top h2{font-size:18px}
+.notif-list{list-style:none;padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.notif-list li{display:flex;justify-content:space-between;gap:15px;padding:14px 17px;border-bottom:1px solid var(--line)}
+.notif-list li:last-child{border:0}
+.notif-list li.unread{background:#fff7f8}
+.notif-list li.unread strong:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rose);margin-right:8px}
+.notif-list p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.notif-list time{font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* ===== Footer ===== */
+footer{background:#3a2930;color:#eadde1;text-align:center;padding:25px 15px;font-size:11px}
+footer .logo{color:#fff;font-size:19px}
+footer p{margin:7px 0}
+
+/* ===== Dropdown akun (avatar) ===== */
+.account-menu{position:relative}
+.account-dropdown{display:none;position:absolute;right:0;top:44px;width:196px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(50,20,30,.14);padding:6px;z-index:40}
+.account-menu.open .account-dropdown{display:block}
+.account-dropdown a{display:block;padding:10px 11px;border-radius:5px;font-size:12px;font-weight:500}
+.account-dropdown a:hover{background:var(--rose-pale);color:var(--rose)}
+.account-dropdown .dropdown-logout{border-top:1px solid var(--line);color:#b43c4c}
+.account-trigger:focus-visible{outline:2px solid #e7b8c7;outline-offset:2px}
+.guest-avatar{background:#fff;color:var(--muted);border:1px solid var(--line)!important}
+.guest-avatar:hover{color:var(--rose);border-color:var(--rose)!important}
+
+/* ===== Panel vendor & admin (satu definisi layout, background aktif & nama besar) ===== */
+/* Warna peach lembut untuk area panel vendor */
+:root {
+    --v-bg: #f7ede8;
+    --v-border: #ead9dd;
+}
+
+.vendor-shell,
+.vendor-main,
+.vendor-content {
+    background: #f7ede8 !important;
+}
+
+/* Kartu, topbar, dan tabel tetap putih bersih dengan garis batas peach tipis */
+.vendor-top,
+.v-card,
+.vendor-content .card,
+.vendor-content .form-card,
+.vendor-content .table-wrap,
+.vendor-stats > div,
+.order-card {
+    background: #ffffff !important;
+    border-color: #ead9dd !important;
+}
+.vendor-shell{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);background:var(--v-bg) !important;color:var(--v-text)}
+.vendor-side{background:var(--v-sidebar) !important;color:var(--v-sidebar-ink);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.vendor-brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px}
+.vendor-side .logo{font-size:24px;color:#fff !important;line-height:1.2}
+.vendor-side .back-customer{color:var(--v-sidebar-muted);font-size:16px;padding:3px 7px;border-radius:5px}
+.vendor-side .back-customer:hover{background:var(--v-sidebar-hover);color:#fff}
+.vendor-side>small{font-size:11px;color:var(--v-sidebar-muted);padding:2px 6px 16px;display:block}
+.vendor-side>a:not(.logo):not(.back-customer){padding:11px 13px;border-radius:6px;font-size:13px;font-weight:500;color:#eadfe4 !important;border-left:3px solid transparent;transition:.15s}
+.vendor-side>a:not(.logo):not(.back-customer):hover{background:var(--v-sidebar-hover);color:#fff !important}
+.vendor-side>a.active{background:var(--v-accent) !important;color:#fff !important;font-weight:700;border-left-color:#f7a8b8}
+.vendor-side .logout{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);border-radius:0!important;padding-top:16px!important;color:#f3c6d0 !important}
+
+.vendor-main{min-width:0;display:flex;flex-direction:column;background:var(--v-bg) !important}
+.vendor-top{min-height:68px;background:var(--v-surface) !important;border-bottom:1px solid var(--v-border);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px}
+.vendor-top>div:first-child,.vendor-top-left{font-size:16px;color:var(--v-muted);display:flex;align-items:center;gap:6px}
+.vendor-top strong,.vendor-title{font-size:21px;font-weight:700;color:var(--v-text)}
+.vendor-top-actions,.vendor-user,.vendor-top>div:last-child{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;color:var(--v-text)}
+.vendor-name{white-space:nowrap;font-size:18px;font-weight:700;color:var(--v-text)}
+.vendor-top .user-avatar{width:40px;height:40px;font-size:16px}
+
+.vendor-content{width:100%;max-width:none;margin:0;padding:24px 28px 44px;flex:1;background:var(--v-bg) !important}
+.vendor-content>*{max-width:none}
+.vendor-content>section,.vendor-content>div:not(.notice):not(.vendor-stats):not(.order-cards):not(.table-wrap):not(.v-card):not(.card):not(.form-card){background:transparent}
+.vendor-content h1{font-size:24px}
+.vendor-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
+.vendor-stats>div{background:var(--v-surface);border:1px solid var(--v-border);border-radius:8px;padding:18px}
+.vendor-stats small{display:block;color:var(--v-muted);font-size:12px}
+.vendor-stats b{display:block;font-size:28px;margin-top:6px;color:var(--v-accent-hover)}
+.v-card,.vendor-content .card,.vendor-content .form-card{background:var(--v-surface);border:1px solid var(--v-border);border-radius:9px;padding:20px;margin-top:18px}
+.v-card h2{font-size:17px}
+.v-card-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 15px}
+.v-card-head h1,.v-card-head h2{margin:0}
+.v-card-head p{margin:4px 0 0;font-size:12px}
+.v-form{max-width:920px}
+.v-form input,.v-form select,.v-form textarea{width:100%}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.v-grid label{margin-top:10px}
+.v-form>label{margin-top:13px}
+.v-schedule{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.inline-actions{display:flex;gap:6px;flex-wrap:wrap}
+.inline-form{display:inline-block}
+.inline-actions .btn,.inline-actions .outline-btn{font-size:11px;padding:6px 10px}
+.v-profile-photo{width:104px;height:104px;border-radius:8px;background:var(--rose-light);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}
+.v-profile-photo img{width:100%;height:100%;object-fit:cover}
+.v-profile-photo span{font-size:35px;color:var(--rose)}
+.vendor-content .notice{margin:0 0 18px;max-width:none;background:#fdf2f5;border-color:#e7b8c4;color:#7c263c}
+.vendor-content .table-wrap{width:100%;border-color:var(--v-border)}
+.vendor-content table,.vendor-content .table{width:100%;border-collapse:collapse;background:var(--v-surface)}
+.vendor-content th,.vendor-content .table th{background:#faf8f9;color:var(--v-muted);font-size:12px;font-weight:600;padding:11px 14px;border-bottom:1px solid var(--v-border)}
+.vendor-content td,.vendor-content .table td{font-size:12.5px;color:var(--v-text);padding:11px 14px;border-bottom:1px solid #f0ebed;vertical-align:middle}
+.vendor-content .empty-cell{padding:22px!important}
+.vendor-content .badge-aktif,.vendor-content .status-aktif{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;background:var(--v-success-bg);color:var(--v-success-ink)}
+.vendor-content .badge-nonaktif,.vendor-content .status-nonaktif{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;background:var(--v-neutral-bg);color:var(--v-neutral-ink)}
+.vendor-content .btn-ubah,.vendor-content .btn-edit{background:#fff;color:var(--v-text);border:1px solid #d5ccd0;border-radius:5px;padding:5px 11px;font-size:12px}
+.vendor-content .btn-hapus,.vendor-content .btn-delete{background:var(--v-danger);color:#fff;border:1px solid var(--v-danger);border-radius:5px;padding:5px 11px;font-size:12px}
+.vendor-content .btn-hapus:hover,.vendor-content .btn-delete:hover{background:var(--v-danger-hover)}
+.vendor-content input:focus,.vendor-content select:focus,.vendor-content textarea:focus{outline:none;border-color:var(--v-accent);box-shadow:0 0 0 3px rgba(184,74,98,.14)}
+
+/* Checkbox, tombol form, foto layanan/paket */
+.check{display:flex;align-items:center;gap:8px;font-weight:400!important;margin-top:6px!important}
+.check input{width:auto!important}
+.form-actions{display:flex;gap:10px;margin-top:18px;align-items:center}
+.foto-grid{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.foto-item{position:relative;width:92px;height:92px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.foto-item img{width:100%;height:100%;object-fit:cover}
+.foto-item form{margin:0}
+.foto-hapus{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(56,39,45,.8);color:#fff;font-size:15px;line-height:1;padding:0}
+.foto-hapus:hover{background:var(--red)}
+
+/* Pesanan masuk vendor */
+.order-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+.order-card{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:14px 17px}
+.order-card small{display:block;color:var(--muted);font-size:11px}
+.order-card b{font-size:25px}
+.order-card.pending{border-left-color:var(--yellow)}
+.order-card.dikonfirmasi{border-left-color:var(--green)}
+.order-card.dibatalkan{border-left-color:var(--red)}
+.order-card.on{outline:2px solid var(--rose);outline-offset:-1px}
+.order-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.order-layout .v-card{margin-top:0}
+.row-selected td{background:#fdf0f3}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12px;margin:0 0 12px}
+.pay-list li{padding:7px 0;font-size:12px}
+
+/* Jadwal vendor */
+.cal-legend{display:flex;gap:8px;margin:0 0 12px}
+.cal-card{margin-top:0!important}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav h2{margin:0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0}
+.cal-cell{min-height:92px;border:1px solid var(--line);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:2px;background:#fff;overflow:hidden}
+.cal-cell.empty{border:0;background:transparent}
+.cal-cell.past{background:#faf6f7;color:var(--muted)}
+.cal-cell.today .cal-day{background:var(--rose);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.cal-cell.selected{outline:2px solid var(--rose);outline-offset:-1px}
+.cal-cell:hover:not(.empty){background:#fdf0f3}
+.cal-day{font-size:11px;font-weight:700}
+.cal-more{font-size:9px;color:var(--muted)}
+.slot-chip{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.slot-chip.tersedia{background:#dff3e8;color:#1f6b47}
+.slot-chip.nonaktif{background:#ece7e8;color:#6d5f63}
+.slot-chip.dipesan{background:var(--rose-light);color:var(--rose-dark)}
+.slot-rows{list-style:none;padding:0;margin:0}
+.slot-rows li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:12px}
+.v-schedule aside .v-card{margin-bottom:16px}
+
+/* Admin */
+.admin-tabs{display:flex;gap:8px;margin:14px 0}
+.admin-tabs a{padding:8px 15px;border-radius:7px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:12px}
+.admin-tabs a.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+/* Detail pesanan pelanggan */
+.stepper{display:flex;list-style:none;padding:0;margin:14px 0 22px;counter-reset:s}
+.stepper li{flex:1;text-align:center;font-size:11px;color:var(--muted);position:relative;padding-top:30px}
+.stepper li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;z-index:1}
+.stepper li::after{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--line)}
+.stepper li:first-child::after{display:none}
+.stepper li.done{color:var(--ink);font-weight:700}
+.stepper li.done::before{background:var(--rose);border-color:var(--rose);color:#fff}
+.stepper li.done::after{background:var(--rose)}
+.stepper.batal li.done::before{background:var(--red);border-color:var(--red)}
+.stepper-note{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0 18px}
+.pay-methods{display:grid;gap:8px;margin:10px 0}
+.pay-methods label.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;font-weight:400;cursor:pointer;background:#fff}
+.pay-methods label.opt:has(input:checked){border-color:var(--rose);background:#fdf0f3}
+.pay-methods input{width:auto}
+.badge-berhasil{background:#dff3e8;color:#1f6b47}
+.badge-gagal{background:#f7dcdc;color:#9a3030}
+
+/* Form satu kolom */
+.form-stack{padding:22px 24px}
+.form-stack input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.form-stack select,
+.form-stack textarea{display:block;width:100%;max-width:100%}
+.form-stack input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.form-stack select{height:42px}
+.form-stack textarea{min-height:90px;resize:vertical;line-height:1.5}
+.form-stack input[type=file]{display:block;width:100%;padding:9px;background:#fff;border:1px dashed var(--line);border-radius:6px;cursor:pointer}
+.form-stack label{margin-top:16px}
+.form-stack label:first-of-type{margin-top:0}
+
+/* Password toggle */
+.password-wrapper{position:relative;display:flex;align-items:center;width:100%}
+.password-wrapper input{width:100%;padding-right:42px}
+.toggle-password{position:absolute;right:12px;background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;color:#6b7280}
+.toggle-password:hover{color:#111827}
+.v-card-head.v-card-head-right {
+    justify-content: flex-end;
+}
+
+.v-card-head.v-card-head-right .btn {
+    margin-left: auto;
+}
+/* Responsif */
+@media(max-width:1000px){
+ .order-layout{grid-template-columns:1fr}
+ .v-schedule{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+ .navbar{padding:0 16px;gap:10px}.navbar nav{gap:13px}.navbar nav a{font-size:11px}
+ .detail-wrap{grid-template-columns:1fr}.booking-panel{position:static}
+ .search-panel{grid-template-columns:1fr 1fr}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .auth-page{grid-template-columns:32% 68%}
+ .vendor-shell{grid-template-columns:185px minmax(0,1fr)}
+ .vendor-content{padding:20px 16px}
+ .vendor-top{padding:10px 16px}
+ .vendor-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ body{font-size:13px}.navbar{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 14px}
+ .navbar nav{order:3;width:100%;height:35px;justify-content:space-between;gap:8px}
+ .navbar nav a{font-size:10px}.user-area,.account-trigger{font-size:13px}
+ .catalog,.page,.detail-wrap{padding:22px 14px 38px}
+ .catalog-heading h1{font-size:20px}.search-panel{grid-template-columns:1fr 1fr}
+ .search-field{grid-column:1/-1}.search-panel .btn{width:100%}
+ .service-grid{grid-template-columns:1fr 1fr;gap:9px}.service-image{height:110px}
+ .service-info{padding:9px}.service-info h3{font-size:11px}.vendor-name,.starting{font-size:9px}
+ .service-info .outline-btn{font-size:10px;padding:6px}
+ .auth-page{grid-template-columns:1fr;grid-template-rows:190px 1fr}
+ .auth-brand{padding:20px}.brand-logo{font-size:32px}.brand-content p{font-size:12px}
+ .auth-content{padding:35px 22px}.auth-form{max-width:420px}
+ .detail-cover{height:190px}.gallery{grid-template-columns:repeat(2,1fr)}
+ .booking-panel{padding:13px}.two-col{grid-template-columns:1fr 1fr}
+ .filter-row{flex-direction:column}.filter-row select,.filter-row input{width:100%}
+ .card-grid{grid-template-columns:1fr}.kv{grid-template-columns:120px 1fr}
+ .notif-list li{padding:11px;flex-direction:column;gap:5px}
+ .notif-list time{white-space:normal}
+ main.catalog-page .catalog-hero-inner{padding:16px 14px}
+ .vendor-shell{grid-template-columns:1fr}
+ .vendor-side{height:auto;position:relative;padding:12px;display:grid;grid-template-columns:repeat(2,1fr)}
+ .vendor-brand-row,.vendor-side>small{grid-column:1/-1}
+ .vendor-side>a:not(.logo):not(.back-customer){padding:8px}
+ .vendor-side .logout{margin-top:0}
+ .vendor-top{height:auto;padding:12px;gap:8px;flex-wrap:wrap}
+ .vendor-top-actions,.vendor-user,.vendor-top>div:last-child,.vendor-name{font-size:15px}
+ .vendor-content{padding:17px 12px}
+ .vendor-stats{gap:8px}.vendor-stats>div{padding:12px}.vendor-stats b{font-size:21px}
+ .v-card{padding:13px}.v-grid{grid-template-columns:1fr}.v-card-head{align-items:flex-start;flex-direction:column}
+ .account-dropdown{right:-5px}.order-cards{grid-template-columns:1fr}
+ .cal-cell{min-height:62px}.cal-cell .slot-chip{font-size:0;padding:3px;width:9px;height:9px}
+}
